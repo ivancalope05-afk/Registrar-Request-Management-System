@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - RRMS</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>RRMS Admin</h2>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <button id="logoutBtn" class="btn btn-outline">Logout</button>
+                <div class="theme-toggle">
+                    <button id="themeToggle">🌙</button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+        <div class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <div class="admin-controls">
+                <button id="exportBtn" class="btn btn-secondary">Export CSV</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card glass-card">
+                <h3>Pending Requests</h3>
+                <div class="stat-number" id="pendingCount">0</div>
+            </div>
+            <div class="stat-card glass-card">
+                <h3>Processing</h3>
+                <div class="stat-number" id="processingCount">0</div>
+            </div>
+            <div class="stat-card glass-card">
+                <h3>Ready for Pickup</h3>
+                <div class="stat-number" id="readyCount">0</div>
+            </div>
+            <div class="stat-card glass-card">
+                <h3>Released</h3>
+                <div class="stat-number" id="releasedCount">0</div>
+            </div>
+        </div>
+
+        <div class="school-status-section">
+            <div class="status-control glass-card">
+                <h3>School Status</h3>
+                <div class="status-toggle">
+                    <button id="statusOpen" class="btn btn-success">Open</button>
+                    <button id="statusClosed" class="btn btn-danger">Closed</button>
+                </div>
+                <div class="status-message">
+                    <label for="statusMessage">Status Message:</label>
+                    <input type="text" id="statusMessage" placeholder="Enter status message...">
+                    <button id="updateStatusBtn" class="btn btn-primary">Update</button>
+                </div>
+                <div id="currentStatus" class="current-status">
+                    Loading current status...
+                </div>
+            </div>
+        </div>
+
+        <div class="requests-management">
+            <div class="section-header">
+                <h2>Document Requests Management</h2>
+                <div class="search-filter">
+                    <input type="text" id="adminSearch" placeholder="Search requests...">
+                    <select id="adminStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Ready">Ready for Pickup</option>
+                        <option value="Released">Released</option>
+                    </select>
+                </div>
+            </div>
+            <div class="requests-table glass-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th>Document Type</th>
+                            <th>Purpose</th>
+                            <th>Date Requested</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminRequestsTableBody">
+                        <tr>
+                            <td colspan="7" class="no-requests">Loading requests...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+        <!-- Admin Delete Confirmation Modal -->
+        <div id="adminDeleteModal" class="modal">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h3>Delete Document Request</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this document request? This action cannot be undone.</p>
+                    <div class="request-details" id="adminDeleteRequestDetails">
+                        <!-- Request details will be populated here -->
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" id="cancelAdminDelete">Cancel</button>
+                        <button type="button" class="btn btn-danger" id="confirmAdminDelete">Yes, Delete Request</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

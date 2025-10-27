@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - RRMS</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>RRMS Admin</h2>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="auth-card glass-card">
+            <h1 class="auth-title">Admin Login</h1>
+            <form id="adminLoginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" value="" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login as Admin</button>
+            </form>
+            <div class="auth-links">
+                <p><a href="index.html">Back to Home</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            
+            try {
+                console.log('=== STARTING ADMIN LOGIN ===');
+                console.log('Email:', email);
+                
+                // Step 1: Authenticate with Supabase
+                console.log('Step 1: Authenticating...');
+                const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                console.log('Auth result:', { authData, authError });
+
+                if (authError) {
+                    throw new Error('Authentication failed: ' + authError.message);
+                }
+
+                console.log('✅ Authentication successful');
+                console.log('User ID:', authData.user.id);
+                console.log('User Email:', authData.user.email);
+
+                // Step 2: Check if user is admin
+                console.log('Step 2: Checking admin status...');
+                console.log('Querying admins table for user ID:', authData.user.id);
+                
+                const { data: admin, error: adminError } = await supabase
+                    .from('admins')
+                    .select('id, email, full_name, role')
+                    .eq('id', authData.user.id)
+                    .single();
+
+                console.log('Admin query result:', { admin, adminError });
+
+                if (adminError) {
+                    console.log('❌ Admin query failed:', adminError);
+                    
+                    // Try alternative query without single()
+                    console.log('Trying alternative query without single()...');
+                    const { data: adminList, error: listError } = await supabase
+                        .from('admins')
+                        .select('*')
+                        .eq('id', authData.user.id);
+
+                    console.log('Alternative query result:', { adminList, listError });
+                    
+                    if (listError) {
+                        throw new Error('Database error: ' + listError.message);
+                    }
+                    
+                    if (!adminList || adminList.length === 0) {
+                        await supabase.auth.signOut();
+                        throw new Error('Admin account not found in database. User ID: ' + authData.user.id);
+                    }
+                    
+                    console.log('✅ Admin found via alternative query:', adminList[0]);
+                    // Continue with the first admin record
+                    admin = adminList[0];
+                }
+
+                if (!admin) {
+                    await supabase.auth.signOut();
+                    throw new Error('Admin account not found.');
+                }
+
+                console.log('✅ Admin access confirmed!', admin);
+                console.log('=== LOGIN SUCCESSFUL ===');
+                
+                alert('Login successful! Redirecting to admin dashboard...');
+                window.location.href = 'admin-dashboard.html';
+
+            } catch (error) {
+                console.error('❌ Login error:', error);
+                alert('Error: ' + error.message);
+            }
+        });
+
+        // Test current session on page load
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('=== CHECKING EXISTING SESSION ===');
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session) {
+                console.log('Existing session found:', session.user);
+                console.log('User ID:', session.user.id);
+                
+                // Check if this user is admin
+                const { data: admin } = await supabase
+                    .from('admins')
+                    .select('*')
+                    .eq('id', session.user.id);
+                
+                console.log('Current user admin status:', admin);
+            } else {
+                console.log('No existing session');
+            }
+        });
+    </script>
+</body>
+</html>

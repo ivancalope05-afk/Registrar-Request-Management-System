@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - RRMS</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+            <nav class="navbar">
+                <div class="nav-container">
+                    <div class="nav-logo">
+                        <h2>RRMS</h2>
+                    </div>
+                    <div class="nav-menu" id="navMenu">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="about.html" class="nav-link">About</a>
+                        <div id="authLinks">
+                            <!-- Dynamic content will be inserted here -->
+                        </div>
+                        <div class="theme-toggle">
+                            <button id="themeToggle">🌙</button>
+                        </div>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </nav>
+
+    <main class="about-section">
+        <div class="container">
+            <h1 class="typing-animation">About RRMS</h1>
+            <div class="about-content">
+                <div class="glass-card fade-in-up">
+                    <h3>Our Mission</h3>
+                    <p>The Registrar Request Management System (RRMS) is designed to streamline document request processes for students while providing efficient management tools for administrative staff.</p>
+                </div>
+                <div class="glass-card fade-in-up">
+                    <h3>Features</h3>
+                    <ul>
+                        <li>Secure student authentication</li>
+                        <li>Real-time request tracking</li>
+                        <li>Automated status updates</li>
+                        <li>Admin management dashboard</li>
+                        <li>Mobile-responsive design</li>
+                    </ul>
+                </div>
+                <div class="glass-card fade-in-up">
+                    <h3>Contact</h3>
+                    <p>For support, please visit the Registrar's Office or contact us at registrar@school.edu</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

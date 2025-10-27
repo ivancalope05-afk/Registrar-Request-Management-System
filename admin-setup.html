@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Setup - RRMS</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>RRMS Admin Setup</h2>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="auth-card glass-card">
+            <h1 class="auth-title">Create Admin Account</h1>
+            <form id="adminSetupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Admin Email</label>
+                    <input type="email" id="email" name="email" value="admin@school.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" value="System Administrator" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Admin Account</button>
+            </form>
+            <div class="auth-links">
+                <p><a href="index.html">Back to Home</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script>
+        document.getElementById('adminSetupForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            try {
+                // Create auth user
+                const { data: authData, error: authError } = await supabase.auth.signUp({
+                    email: data.email,
+                    password: data.password,
+                    options: {
+                        data: {
+                            full_name: data.fullName,
+                            role: 'admin'
+                        }
+                    }
+                });
+
+                if (authError) throw authError;
+
+                // Create admin record
+                const { error: adminError } = await supabase
+                    .from('admins')
+                    .insert([{
+                        id: authData.user.id,
+                        email: data.email,
+                        full_name: data.fullName,
+                        role: 'admin'
+                    }]);
+
+                if (adminError) throw adminError;
+
+                // Create initial school status
+                const { error: statusError } = await supabase
+                    .from('school_status')
+                    .insert([{
+                        status: 'Open',
+                        message: 'Regular school hours',
+                        updated_by: authData.user.id
+                    }]);
+
+                if (statusError) console.error('Error creating school status:', statusError);
+
+                alert('Admin account created successfully! You can now login at /admin-dashboard.html');
+                window.location.href = 'index.html';
+
+            } catch (error) {
+                console.error('Admin setup error:', error);
+                alert('Error: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

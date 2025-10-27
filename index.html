@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RRMS - Registrar Request Management System</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+            <nav class="navbar">
+                <div class="nav-container">
+                    <div class="nav-logo">
+                        <h2>RRMS</h2>
+                    </div>
+                    <div class="nav-menu" id="navMenu">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="about.html" class="nav-link">About</a>
+                        <div id="authLinks">
+                            <!-- Dynamic content will be inserted here -->
+                        </div>
+                        <div class="theme-toggle">
+                            <button id="themeToggle">🌙</button>
+                        </div>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </nav>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="fade-in-up">Registrar Request Management System</h1>
+                <p class="fade-in-up">Streamlining document requests for students and administrators</p>
+                <div class="hero-buttons fade-in-up">
+                    <a href="student/login.html" class="btn btn-primary">Student Portal</a>
+                    <a href="about.html" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card status-card">
+                    <h3>🏫 School Status</h3>
+                    <div id="schoolStatus" class="status-loading">
+                        Loading school status...
+                    </div>
+                    <div id="statusLastUpdated" style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+                        <!-- Last updated time will go here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- About Section -->
+    <section class="about-intro-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-card glass-card">
+                    <div class="about-icon">🎯</div>
+                    <h3>Mission</h3>
+                    <p>To streamline document request processes for students and provide efficient management tools for administrative staff, creating a seamless experience for the entire academic community.</p>
+                </div>
+                
+                <div class="about-card glass-card">
+                    <div class="about-icon">⚡</div>
+                    <h3>How It Works</h3>
+                    <p>RRMS simplifies document requests for Transcript of Records, Certificates, and other academic documents. Students can track requests in real-time while admins manage everything efficiently.</p>
+                </div>
+                
+                <div class="about-card glass-card">
+                    <div class="about-icon">🛡️</div>
+                    <h3>Secure & Reliable</h3>
+                    <p>Built with modern security practices, your data is protected with secure authentication and encrypted storage. We ensure your academic records are safe and confidential.</p>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <h2 class="section-title">Overview</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">📱</span>
+                        <h4>Mobile-Friendly</h4>
+                        <p>Access your documents anytime, anywhere on any device</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">🚀</span>
+                        <h4>Fast Processing</h4>
+                        <p>Reduce waiting time with digital request and tracking</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <h4>Real-Time Tracking</h4>
+                        <p>Monitor your request status from pending to released</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">🎓</span>
+                        <h4>All Education Levels</h4>
+                        <p>Supports Senior High School and College students</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-section">
+                            <div class="footer-logo">
+                                <h3>RRMS</h3>
+                                <p>Registrar Request Management System</p>
+                            </div>
+                            <p class="footer-description">
+                                Streamlining academic document requests for students and administrators with modern, secure technology.
+                            </p>
+                        </div>
+                        
+                        <div class="footer-section">
+                            <h4>Quick Links</h4>
+                            <ul class="footer-links">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="student/login.html">Student Portal</a></li>
+                                <li><a href="student/signup.html">Create Account</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="footer-section">
+                            <h4>Support</h4>
+                            <ul class="footer-links">
+                                <li><a href="mailto:registrar@school.edu">Contact Registrar</a></li>
+                                <li><a href="mailto:help@school.edu">Technical Support</a></li>
+                                <li><a href="about.html">Help & FAQ</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="footer-section">
+                            <h4>Connect</h4>
+                            <div class="social-links">
+                                <a href="https://www.facebook.com/datamexcollegeofstadeline/" class="social-link" aria-label="Facebook">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256"><path fill="#1877F2" d="M256 128C256 57.308 198.692 0 128 0C57.308 0 0 57.307 0 128c0 63.888 46.808 116.843 108 126.445V165H75.5v-37H108V99.8c0-32.08 19.11-49.8 48.347-49.8C170.352 50 185 52.5 185 52.5V84h-16.14C152.958 84 148 93.867 148 103.99V128h35.5l-5.675 37H148v89.445c61.192-9.602 108-62.556 108-126.445"/><path fill="#FFF" d="m177.825 165l5.675-37H148v-24.01C148 93.866 152.959 84 168.86 84H185V52.5S170.352 50 156.347 50C127.11 50 108 67.72 108 99.8V128H75.5v37H108v89.445A128.959 128.959 0 0 0 128 256a128.9 128.9 0 0 0 20-1.555V165h29.825"/></svg>
+                                    </span>
+                                </a>
+                                <a href="https://www.stadeline.education/" class="social-link" aria-label="Website">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 36 36"><path fill="#8899A6" d="m15 9l6-6s6-6 12 0s0 12 0 12l-8 8s-6 6-12 0c-1.125-1.125-1.822-2.62-1.822-2.62l3.353-3.348S14.396 18.396 16 20c0 0 3 3 6 0l8-8s3-3 0-6s-6 0-6 0l-3.729 3.729s-1.854-1.521-5.646-.354L15 9z"/><path fill="#8899A6" d="m20.845 27l-6 6s-6 6-12 0s0-12 0-12l8-8s6-6 12 0c1.125 1.125 1.822 2.62 1.822 2.62l-3.354 3.349s.135-1.365-1.469-2.969c0 0-3-3-6 0l-8 8s-3 3 0 6s6 0 6 0l3.729-3.729s1.854 1.521 5.646.354l-.374.375z"/></svg>
+                                    </span>
+                                </a>
+                                <a href="mailto:help@school.edu" class="social-link" aria-label="Email">
+                                    <span>
+                                        <svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#42a5f5" d="M28 6H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2m0 6l-12 6l-12-6V8l12 6l12-6Z"/></svg>
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="contact-info">
+                                <p>📍 85 Commonwealth Ave, Quezon City, 1118 Metro Manila, Philippines</p>
+                                <p>📞 8921-8350</p>
+                                <p>🕒 Mon-Fri: 8:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-bottom">
+                        <p>&copy; 2025 Registrar Request Management System. All rights reserved. - Created by Malana, Ivan Luis</p>
+                        <div class="footer-bottom-links">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/homepage.js"></script>
+</body>
+</html>
